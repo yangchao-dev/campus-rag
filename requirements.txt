@@ -1,0 +1,44 @@
+# ===== 依赖清单 =====
+# 说明：Python 3.13 兼容。安装：pip install -r requirements.txt
+
+# --- Web 框架 ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# --- 配置与校验 ---
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-dotenv==1.0.1
+
+# --- 数据库（SQLite，用 SQLAlchemy 2.0 统一抽象）---
+SQLAlchemy==2.0.36
+
+# --- 认证 ---
+passlib[bcrypt]==1.7.4
+bcrypt==4.2.1
+PyJWT==2.10.1
+
+# --- 文档解析 ---
+pypdf==5.1.0
+python-docx==1.2.0
+markdown-it-py==3.0.0
+
+# --- 中文文本处理 ---
+jieba==0.42.1
+rank-bm25==0.2.2
+
+# --- RAG 相关 ---
+# chromadb 在 Windows+Py3.13 无预编译轮子（需 MSVC），改用内置 numpy 向量库
+# chromadb==0.6.3
+sentence-transformers==3.4.1
+numpy==2.2.1
+
+# --- 大模型 API 调用（OpenAI 兼容协议，DeepSeek 直接复用）---
+openai==1.59.6
+httpx==0.28.1
+
+# --- 工具 ---
+tenacity==9.0.0
+loguru==0.7.3
+cachetools==5.5.0

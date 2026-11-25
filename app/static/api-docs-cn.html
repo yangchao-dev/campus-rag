@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusRAG 接口文档（中文版）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:#f2f5f9; color:#26303c; line-height:1.7; }
+  header { background:#1f3a5f; color:#fff; padding:20px 28px; }
+  header h1 { font-size:20px; }
+  header p { font-size:13px; opacity:.8; margin-top:4px; }
+  main { max-width:920px; margin:0 auto; padding:20px 16px 50px; }
+  .card { background:#fff; border-radius:10px; padding:18px 22px; margin:14px 0; box-shadow:0 1px 4px rgba(0,0,0,.07); }
+  h2 { font-size:16px; margin:8px 0 12px; padding-bottom:6px; border-bottom:1px solid #e3e9f0; }
+  .method { display:inline-block; font-weight:bold; font-size:12px; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+  .GET { background:#2f855a; } .POST { background:#2b6cb0; } .DELETE { background:#c53030; }
+  .path { font-family:Consolas,monospace; font-size:14px; font-weight:bold; }
+  .desc { margin:8px 0 4px; font-size:14px; }
+  table { width:100%; border-collapse:collapse; margin:8px 0; font-size:13px; }
+  th,td { border:1px solid #dde5ee; padding:6px 10px; text-align:left; vertical-align:top; }
+  th { background:#eef3f8; white-space:nowrap; }
+  code, pre { font-family:Consolas,"Courier New",monospace; background:#f4f7fa; border-radius:4px; }
+  code { padding:1px 6px; font-size:13px; color:#b03a2e; }
+  pre { padding:12px 14px; overflow-x:auto; font-size:13px; border:1px solid #e3e9f0; }
+  .tip { background:#fff8e6; border:1px solid #f0d998; border-radius:6px; padding:10px 14px; font-size:13px; margin:10px 0; }
+  a { color:#1f3a5f; }
+  .try { font-size:12px; color:#2b6cb0; text-decoration:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CampusRAG 接口文档（中文版）</h1>
+  <p>服务地址：http://127.0.0.1:8000 ｜ 英文交互版：<a href="/docs" style="color:#9fc3ea">/docs</a>（Swagger）</p>
+</header>
+<main>
+
+<div class="card">
+  <h2>先看这里：怎么在网页上调用接口</h2>
+  <p class="desc">下面每个接口标题右侧有「去 Swagger 试一试」链接，点进去再点蓝色的 <b>Try it out</b> 按钮 → 填参数 → 点 <b>Execute</b> → 在下方 <b>Response body</b> 看返回结果。也可以直接在命令行用 <code>curl</code> 调用。</p>
+  <div class="tip">日常演示问答建议直接用<a href="/">首页问答页</a>，无需手动调接口。</div>
+</div>
+
+<div class="card">
+  <h2><span class="method POST">POST</span><span class="path">/api/chat/ask</span> <a class="try" href="/docs#/chat/ask_api_chat_ask_post">去 Swagger 试一试 →</a></h2>
+  <p class="desc"><b>核心接口：知识库问答。</b>流程：混合检索（向量 + BM25）→ 重排序 → 调用 DeepSeek 生成带 [n] 引用的答案；若最高重排分低于拒答阈值（0.72）则拒绝回答。</p>
+  <table>
+    <tr><th>参数</th><th>类型</th><th>必填</th><th>说明</th></tr>
+    <tr><td><code>question</code></td><td>字符串</td><td>是</td><td>问题，1～500 字</td></tr>
+    <tr><td><code>conversation_id</code></td><td>整数</td><td>否</td><td>会话编号；不传则新建会话，传入可继续同一会话</td></tr>
+    <tr><td><code>retrieve_mode</code></td><td>字符串</td><td>否</td><td>检索模式：vector_only / bm25_only / hybrid / hybrid_rerank（默认后端配置）</td></tr>
+  </table>
+  <pre>请求体：{ "question": "休学的最长期限是几年？", "conversation_id": null }
+
+返回：{
+  "answer": "学生休学一般以一年为期，累计休学不得超过两年。[1]",
+  "refused": false,              ← true 表示触发了阈值拒答
+  "conversation_id": 25,
+  "message_id": 50,
+  "sources": [ { "index": 1, "document_title": "本科生学籍管理规定",
+                 "section_path": "第六章 休学与复学 > 第十五条~第十七条",
+                 "content": "……原文……", "score": 0.87, "rerank_score": 0.85, "cited": true } ],
+  "latency_ms": 4200
+}</pre>
+</div>
+
+<div class="card">
+  <h2><span class="method POST">POST</span><span class="path">/api/kb/retrieve</span> <a class="try" href="/docs#/knowledge_base/retrieve_only_api_kb_retrieve_post">去 Swagger 试一试 →</a></h2>
+  <p class="desc"><b>只检索，不生成答案，不调用大模型。</b>答辩演示检索链路（切分 → 双路召回 → 融合 → 重排）用这个接口最直观。</p>
+  <table>
+    <tr><th>参数</th><th>类型</th><th>必填</th><th>说明</th></tr>
+    <tr><td><code>query</code></td><td>字符串</td><td>是</td><td>查询词</td></tr>
+    <tr><td><code>mode</code></td><td>字符串</td><td>否</td><td>vector_only / bm25_only / hybrid / hybrid_rerank</td></tr>
+    <tr><td><code>top_k</code></td><td>整数</td><td>否</td><td>返回条数，1～20，默认 3</td></tr>
+  </table>
+  <pre>请求体：{ "query": "奖学金评定", "mode": "hybrid_rerank", "top_k": 3 }
+
+返回：{ "query": "…", "mode": "hybrid_rerank", "hits": [ { "rank": 1, "document_title": "…",
+        "section_path": "…", "content": "…", "score": 0.83, "vec_score": 0.61,
+        "bm25_score": 0.42, "rerank_score": 0.83 } ] }</pre>
+</div>
+
+<div class="card">
+  <h2><span class="method POST">POST</span><span class="path">/api/kb/upload</span> <a class="try" href="/docs#/knowledge_base/upload_and_index_api_kb_upload_post">去 Swagger 试一试 →</a></h2>
+  <p class="desc"><b>上传文档并加入知识库。</b>支持 MD / TXT / PDF / DOCX。文件会存入 <code>data/uploads/</code>，自动完成解析 → 语义切分 → 向量化 → 写入双路索引。同名文件内容变化会自动重建索引。</p>
+  <table>
+    <tr><th>参数</th><th>类型</th><th>必填</th><th>说明</th></tr>
+    <tr><td><code>file</code></td><td>文件</td><td>是</td><td>要上传的文档</td></tr>
+    <tr><td><code>strategy</code></td><td>字符串</td><td>否</td><td>切分策略：semantic（默认）/ fixed</td></tr>
+  </table>
+  <pre>命令行示例：
+curl -X POST http://127.0.0.1:8000/api/kb/upload -F "file=@C:\Users\杨超\Desktop\奖学金细则.md"
+
+返回：{ "indexed": 1, "reused": 0, "total_chunks": 3,
+      "details": [ { "document_id": 139, "title": "奖学金细则", "chunks": 3 } ] }</pre>
+  <div class="tip">文档怎么写、为什么要补 FAQ，见页面底部「知识库文档写作建议」。</div>
+</div>
+
+<div class="card">
+  <h2><span class="method POST">POST</span><span class="path">/api/kb/index</span> <a class="try" href="/docs#/knowledge_base/index_path_api_kb_index_post">去 Swagger 试一试 →</a></h2>
+  <p class="desc"><b>按服务器本地路径批量索引。</b>适合一次导入整个文件夹。传入 <code>path</code>（服务器上的绝对路径）与可选 <code>strategy</code>。</p>
+  <pre>请求体：{ "path": "C:\\…\\campus-rag\\data\\samples", "strategy": "semantic" }</pre>
+</div>
+
+<div class="card">
+  <h2><span class="method GET">GET</span><span class="path">/api/kb/documents</span> <a class="try" href="/docs#/knowledge_base/list_documents_api_kb_documents_get">去 Swagger 试一试 →</a></h2>
+  <p class="desc">列出知识库全部文档（编号、标题、文件名、片段数等），用于确认上传是否成功。</p>
+</div>
+
+<div class="card">
+  <h2><span class="method DELETE">DELETE</span><span class="path">/api/kb/documents/{document_id}</span> <a class="try" href="/docs#/knowledge_base/delete_document_api_kb_documents__document_id__delete">去 Swagger 试一试 →</a></h2>
+  <p class="desc">删除指定文档及其全部片段、向量与引用溯源记录。<code>document_id</code> 填文档编号（可先查 /api/kb/documents）。</p>
+</div>
+
+<div class="card">
+  <h2><span class="method GET">GET</span><span class="path">/api/kb/stats</span> <a class="try" href="/docs#/knowledge_base/kb_stats_api_kb_stats_get">去 Swagger 试一试 →</a></h2>
+  <p class="desc">知识库统计：文档数、向量条数、BM25 条数。</p>
+</div>
+
+<div class="card">
+  <h2><span class="method GET">GET</span><span class="path">/api/chat/conversations</span>　与　<span class="method GET">GET</span><span class="path">/api/chat/conversations/{id}</span> <a class="try" href="/docs#/chat">去 Swagger 试一试 →</a></h2>
+  <p class="desc">查看历史会话列表 / 某个会话的完整消息与引用记录。</p>
+</div>
+
+<div class="card">
+  <h2><span class="method POST">POST</span><span class="path">/api/chat/feedback</span> <a class="try" href="/docs#/chat">去 Swagger 试一试 →</a></h2>
+  <p class="desc">对某条回答提交反馈（点赞/点踩），对应数据表 <code>chat_feedback</code>，论文「用户反馈闭环」一节可用。</p>
+</div>
+
+<div class="card">
+  <h2><span class="method GET">GET</span><span class="path">/</span>　与　<span class="method GET">GET</span><span class="path">/health</span></h2>
+  <p class="desc">首页问答页 / 健康检查（返回 ok 表示服务正常）。</p>
+</div>
+
+<div class="card">
+  <h2>知识库文档写作建议（重要）</h2>
+  <p class="desc"><b>1. 推荐排版</b>：与现有语料保持一致——标题 <code># 文档名</code>，章节 <code>## 第X章 …</code>，条文 <code>第X条 …</code>。切分器按标题层级做语义切分，结构越清晰，引用溯源（section_path）越精确。</p>
+  <p class="desc"><b>2. 内容要求</b>：每条写「谁、在什么条件下、能做什么/不能做什么」，多用具体数值（天数、比例、金额），少写空话。例：「第十六条 学生休学一般以一年为期，累计休学不得超过两年。」</p>
+  <p class="desc"><b>3. 补 FAQ 段落（解决"口语化提问答不上"）</b>：文档正文是书面表述（如「学校名称」），但用户常口语提问（如「我们学校叫什么名字」），两者相似度可能低于拒答阈值 0.72 导致拒答。解决方法是在文档末尾加一节：</p>
+  <pre>## 第四节 常见问答（FAQ）
+
+第十条 问：我们学校叫什么名字？我们学校是什么学校？
+        答：我们学校叫赣南科技学院，是公办本科层次普通高等学校。
+
+第十一条 问：我们学校在哪里？学校在哪个城市？
+        答：学校位于江西省赣州市。</pre>
+  <p class="desc">要领：把<b>用户可能的原话</b>写进「问」，把<b>标准答案</b>写进「答」。判断哪些口语问法需要补：先在首页问一遍，看到【拒答】且引用来源里有相关文档，就说明"文档有、问法不匹配"，把该问法补进 FAQ 即可。</p>
+  <p class="desc"><b>4. 上传后验证</b>：先查 <code>/api/kb/stats</code> 确认片段数增加，再在首页重问一遍之前拒答的问题。</p>
+</div>
+
+</main>
+</body>
+</html>

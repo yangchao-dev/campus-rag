@@ -1,0 +1,6 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: #f2f5f9; color: #26303c;
+}
+button { cursor: pointer; font-family: inherit; }

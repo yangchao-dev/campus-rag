@@ -1,0 +1,10 @@
+# 统一换行符处理，避免 Windows / macOS 协作时产生无意义 diff
+* text=auto
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.db binary
