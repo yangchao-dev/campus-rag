@@ -1,0 +1,31 @@
+[Unit]
+Description=CampusAgent campus assistant
+After=network.target
+
+[Service]
+Type=simple
+User=campus
+WorkingDirectory=/opt/campus-agent
+
+# 只监听本机，外网由 Nginx 转发；不要直接开 0.0.0.0 暴露到公网
+Environment="AGENT_HOST=127.0.0.1"
+Environment="AGENT_PORT=8030"
+Environment="LOG_LEVEL=info"
+# 反向代理在本机，信任它传来的 X-Forwarded-*
+Environment="TRUSTED_PROXIES=127.0.0.1"
+
+# .env 里放 LLM_API_KEY / CAMPUS_SECRET 等敏感项，权限设 600
+EnvironmentFile=-/opt/campus-agent/.env
+
+ExecStart=/opt/campus-agent/.venv/bin/python unified_app.py
+
+Restart=always
+RestartSec=5
+# 首次要加载 bge-m3 与 reranker，给足启动时间
+TimeoutStartSec=180
+
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

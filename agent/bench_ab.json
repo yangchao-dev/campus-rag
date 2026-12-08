@@ -1,0 +1,506 @@
+[
+ {
+  "q": "我绩点多少",
+  "off": {
+   "sec": 6.140543222427368,
+   "chars": 196,
+   "compose": 1.94,
+   "query": 2.35,
+   "route": "data",
+   "cards": 0
+  },
+  "on": {
+   "sec": 5.740543365478516,
+   "chars": 134,
+   "compose": 3.12,
+   "query": 1.5,
+   "route": "data",
+   "cards": 1
+  },
+  "d_sec": -0.4,
+  "d_chars": -62
+ },
+ {
+  "q": "我这学期课表怎么排的",
+  "off": {
+   "sec": 13.253421783447266,
+   "chars": 1047,
+   "compose": 6.11,
+   "query": 5.63,
+   "route": "data",
+   "cards": 0
+  },
+  "on": {
+   "sec": 8.566201210021973,
+   "chars": 154,
+   "compose": 3.62,
+   "query": 3.59,
+   "route": "data",
+   "cards": 1
+  },
+  "d_sec": -4.69,
+  "d_chars": -893
+ },
+ {
+  "q": "我高等数学考了多少分",
+  "off": {
+   "sec": 3.351954936981201,
+   "chars": 160,
+   "compose": 0.75,
+   "query": 1.73,
+   "route": "data",
+   "cards": 0
+  },
+  "on": {
+   "sec": 6.98706316947937,
+   "chars": 153,
+   "compose": 4.02,
+   "query": 1.75,
+   "route": "data",
+   "cards": 1
+  },
+  "d_sec": 3.64,
+  "d_chars": -7
+ },
+ {
+  "q": "我在班里排第几名",
+  "off": {
+   "sec": 4.60564398765564,
+   "chars": 153,
+   "compose": 1.04,
+   "query": 2.51,
+   "route": "data",
+   "cards": 0
+  },
+  "on": {
+   "sec": 6.4097676277160645,
+   "chars": 73,
+   "compose": 3.22,
+   "query": 1.61,
+   "route": "data",
+   "cards": 1
+  },
+  "d_sec": 1.8,
+  "d_chars": -80
+ },
+ {
+  "q": "图书馆几点开门",
+  "off": {
+   "sec": 6.450730085372925,
+   "chars": 224,
+   "compose": 2.06,
+   "query": 3.95,
+   "route": "data",
+   "cards": 0
+  },
+  "on": {
+   "sec": 5.900729179382324,
+   "chars": 112,
+   "compose": 2.44,
+   "query": 2.38,
+   "route": "data",
+   "cards": 1
+  },
+  "d_sec": -0.55,
+  "d_chars": -112
+ },
+ {
+  "q": "期末考试安排在什么时候",
+  "off": {
+   "sec": 6.001229763031006,
+   "chars": 250,
+   "compose": 2.75,
+   "query": 2.33,
+   "route": "data",
+   "cards": 0
+  },
+  "on": {
+   "sec": 5.418332099914551,
+   "chars": 74,
+   "compose": 2.63,
+   "query": 1.7,
+   "route": "data",
+   "cards": 1
+  },
+  "d_sec": -0.58,
+  "d_chars": -176
+ },
+ {
+  "q": "重修要办什么手续",
+  "off": {
+   "sec": 7.321648836135864,
+   "chars": 696,
+   "compose": 4.26,
+   "query": 2.09,
+   "route": "knowledge",
+   "cards": 0
+  },
+  "on": {
+   "sec": 7.967843770980835,
+   "chars": 650,
+   "compose": 5.13,
+   "query": 2.11,
+   "route": "knowledge",
+   "cards": 0
+  },
+  "d_sec": 0.65,
+  "d_chars": -46
+ },
+ {
+  "q": "宿舍能用大功率电器吗",
+  "off": {
+   "sec": 4.244351863861084,
+   "chars": 222,
+   "compose": 1.24,
+   "query": 1.46,
+   "route": "knowledge",
+   "cards": 0
+  },
+  "on": {
+   "sec": 6.25881552696228,
+   "chars": 390,
+   "compose": 3.75,
+   "query": 1.41,
+   "route": "knowledge",
+   "cards": 0
+  },
+  "d_sec": 2.01,
+  "d_chars": 168
+ },
+ {
+  "q": "旷课多少学时会被处分",
+  "off": {
+   "sec": 7.63481068611145,
+   "chars": 451,
+   "compose": 3.86,
+   "query": 2.77,
+   "route": "knowledge",
+   "cards": 0
+  },
+  "on": {
+   "sec": 7.400150775909424,
+   "chars": 551,
+   "compose": 3.74,
+   "query": 2.69,
+   "route": "knowledge",
+   "cards": 0
+  },
+  "d_sec": -0.23,
+  "d_chars": 100
+ },
+ {
+  "q": "我绩点不高，还能保研吗",
+  "off": {
+   "sec": 18.618348121643066,
+   "chars": 1277,
+   "compose": 8.31,
+   "query": 9.4,
+   "route": "both",
+   "cards": 0
+  },
+  "on": {
+   "sec": 14.514106750488281,
+   "chars": 137,
+   "compose": 1.76,
+   "query": 11.54,
+   "route": "both",
+   "cards": 2
+  },
+  "d_sec": -4.1,
+  "d_chars": -1140
+ },
+ {
+  "q": "我各学期成绩趋势怎么样",
+  "off": {
+   "sec": 8.013066530227661,
+   "chars": 783,
+   "compose": 4.11,
+   "query": 3.38,
+   "route": "data",
+   "cards": 0
+  },
+  "on": {
+   "sec": 6.666384220123291,
+   "chars": 194,
+   "compose": 1.94,
+   "query": 3.8,
+   "route": "data",
+   "cards": 1
+  },
+  "d_sec": -1.35,
+  "d_chars": -589
+ },
+ {
+  "q": "我哪门课最弱，学校有什么补救办法",
+  "off": {
+   "sec": 17.41163468360901,
+   "chars": 827,
+   "compose": 5.36,
+   "query": 11.09,
+   "route": "both",
+   "cards": 0
+  },
+  "on": {
+   "sec": 16.95581579208374,
+   "chars": 190,
+   "compose": 4.89,
+   "query": 11.24,
+   "route": "both",
+   "cards": 4
+  },
+  "d_sec": -0.46,
+  "d_chars": -637
+ },
+ {
+  "q": "我绩点多少",
+  "off": {
+   "sec": 3.207735061645508,
+   "chars": 143,
+   "compose": 0.87,
+   "query": 1.73,
+   "route": "data",
+   "cards": 0
+  },
+  "on": {
+   "sec": 3.972583293914795,
+   "chars": 84,
+   "compose": 1.22,
+   "query": 2.32,
+   "route": "data",
+   "cards": 1
+  },
+  "d_sec": 0.76,
+  "d_chars": -59
+ },
+ {
+  "q": "我这学期课表怎么排的",
+  "off": {
+   "sec": 8.628114461898804,
+   "chars": 690,
+   "compose": 3.94,
+   "query": 4.05,
+   "route": "data",
+   "cards": 0
+  },
+  "on": {
+   "sec": 8.033736228942871,
+   "chars": 145,
+   "compose": 3.37,
+   "query": 3.75,
+   "route": "data",
+   "cards": 1
+  },
+  "d_sec": -0.59,
+  "d_chars": -545
+ },
+ {
+  "q": "我高等数学考了多少分",
+  "off": {
+   "sec": 3.8935132026672363,
+   "chars": 294,
+   "compose": 1.44,
+   "query": 1.57,
+   "route": "data",
+   "cards": 0
+  },
+  "on": {
+   "sec": 5.2982213497161865,
+   "chars": 129,
+   "compose": 2.65,
+   "query": 1.96,
+   "route": "data",
+   "cards": 1
+  },
+  "d_sec": 1.4,
+  "d_chars": -165
+ },
+ {
+  "q": "我在班里排第几名",
+  "off": {
+   "sec": 3.8873980045318604,
+   "chars": 180,
+   "compose": 1.26,
+   "query": 1.81,
+   "route": "data",
+   "cards": 0
+  },
+  "on": {
+   "sec": 5.3274922370910645,
+   "chars": 99,
+   "compose": 2.69,
+   "query": 1.94,
+   "route": "data",
+   "cards": 1
+  },
+  "d_sec": 1.44,
+  "d_chars": -81
+ },
+ {
+  "q": "图书馆几点开门",
+  "off": {
+   "sec": 4.299414396286011,
+   "chars": 192,
+   "compose": 1.42,
+   "query": 2.27,
+   "route": "data",
+   "cards": 0
+  },
+  "on": {
+   "sec": 5.0005576610565186,
+   "chars": 82,
+   "compose": 2.26,
+   "query": 1.83,
+   "route": "data",
+   "cards": 1
+  },
+  "d_sec": 0.7,
+  "d_chars": -110
+ },
+ {
+  "q": "期末考试安排在什么时候",
+  "off": {
+   "sec": 4.299052000045776,
+   "chars": 222,
+   "compose": 1.68,
+   "query": 2.08,
+   "route": "data",
+   "cards": 0
+  },
+  "on": {
+   "sec": 7.036279678344727,
+   "chars": 139,
+   "compose": 3.5,
+   "query": 2.09,
+   "route": "data",
+   "cards": 1
+  },
+  "d_sec": 2.74,
+  "d_chars": -83
+ },
+ {
+  "q": "重修要办什么手续",
+  "off": {
+   "sec": 7.20440936088562,
+   "chars": 742,
+   "compose": 4.37,
+   "query": 2.11,
+   "route": "knowledge",
+   "cards": 0
+  },
+  "on": {
+   "sec": 6.621078014373779,
+   "chars": 668,
+   "compose": 3.55,
+   "query": 2.15,
+   "route": "knowledge",
+   "cards": 0
+  },
+  "d_sec": -0.58,
+  "d_chars": -74
+ },
+ {
+  "q": "宿舍能用大功率电器吗",
+  "off": {
+   "sec": 4.265519857406616,
+   "chars": 371,
+   "compose": 1.9,
+   "query": 1.43,
+   "route": "knowledge",
+   "cards": 0
+  },
+  "on": {
+   "sec": 4.67506742477417,
+   "chars": 283,
+   "compose": 2.56,
+   "query": 1.47,
+   "route": "knowledge",
+   "cards": 0
+  },
+  "d_sec": 0.41,
+  "d_chars": -88
+ },
+ {
+  "q": "旷课多少学时会被处分",
+  "off": {
+   "sec": 5.356655836105347,
+   "chars": 421,
+   "compose": 1.6,
+   "query": 2.71,
+   "route": "knowledge",
+   "cards": 0
+  },
+  "on": {
+   "sec": 6.351037263870239,
+   "chars": 453,
+   "compose": 2.56,
+   "query": 2.74,
+   "route": "knowledge",
+   "cards": 0
+  },
+  "d_sec": 0.99,
+  "d_chars": 32
+ },
+ {
+  "q": "我绩点不高，还能保研吗",
+  "off": {
+   "sec": 16.632531881332397,
+   "chars": 1086,
+   "compose": 6.18,
+   "query": 9.11,
+   "route": "both",
+   "cards": 0
+  },
+  "on": {
+   "sec": 13.221076250076294,
+   "chars": 145,
+   "compose": 2.71,
+   "query": 9.45,
+   "route": "both",
+   "cards": 2
+  },
+  "d_sec": -3.41,
+  "d_chars": -941
+ },
+ {
+  "q": "我各学期成绩趋势怎么样",
+  "off": {
+   "sec": 12.7076416015625,
+   "chars": 1088,
+   "compose": 5.41,
+   "query": 6.21,
+   "route": "data",
+   "cards": 0
+  },
+  "on": {
+   "sec": 8.488475799560547,
+   "chars": 198,
+   "compose": 3.05,
+   "query": 4.9,
+   "route": "data",
+   "cards": 2
+  },
+  "d_sec": -4.22,
+  "d_chars": -890
+ },
+ {
+  "q": "我哪门课最弱，学校有什么补救办法",
+  "off": {
+   "sec": 15.601547241210938,
+   "chars": 1184,
+   "compose": 8.2,
+   "query": 6.48,
+   "route": "both",
+   "cards": 0
+  },
+  "on": {
+   "sec": 17.075000524520874,
+   "chars": 142,
+   "compose": 5.53,
+   "query": 10.44,
+   "route": "both",
+   "cards": 5
+  },
+  "d_sec": 1.47,
+  "d_chars": -1042
+ }
+]

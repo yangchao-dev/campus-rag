@@ -44,3 +44,12 @@ desktop.ini
 # ===== 临时输出 =====
 output/tmp/
 tmp/
+
+# ===== agent 应用层（数据与密钥不入库）=====
+agent/data/*.db
+agent/data/*.db-shm
+agent/data/*.db-wal
+agent/data/raw/
+agent/data/uploads/
+agent/data/.secret_key
+agent/__pycache__/
